@@ -1,4 +1,4 @@
-project name: coffee-shop
+# Coffee Shop ร้านกาแฟของ Nattapon
 
 author: ณัฐพล คุ้มใหญ่โต 66xxxxxx
 
