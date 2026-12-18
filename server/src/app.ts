@@ -44,4 +44,24 @@ export const app = new Hono()
       initialMenu.push(coffee)
       return c.json(coffee, 201)
     })
-    
+    .patch("/api/coffees/:id", async (c)=> {
+      const id = Number(c.req.param('id'))
+      const body = await c.req.json<Partial<Coffee>>()
+      // find item by id
+      const coffee = initialMenu.find((it) => it.id === id)
+      if (!coffee) {
+        return c.json({message: `ไม่พบเมนู id ${id}`}, 404)
+      }
+      // edit item
+      if (body.name) coffee.name = body.name
+      if (body.type) coffee.type = body.type
+      if (body.price) coffee.price = body.price
+      return c.json(coffee)
+    })
+    .delete("/api/coffees/:id", (c) => {
+      const id = Number(c.req.param('id'))
+      const index = initialMenu.findIndex((u) => u.id === id)
+      if (index === -1) return c.json({message: `ไม่มีเมนู id ${id}`},404)
+      initialMenu.splice(index, 1)
+      return c.body(null, 204)
+    })

@@ -9,4 +9,26 @@ GET {{baseUrl}}/coffees
 ### อ่านผู้ใช้ id 1
 GET {{baseUrl}}/coffees/1
 
+### สร้างผู้ใช้ ต้องได้ 201 Created
+POST {{baseUrl}}/coffees
+Content-Type: application/json
 
+{ "name": "Espresso", "price": 50, "type": "hot", "available": true }
+
+### แก้ไขบางฟิลด์
+PATCH {{baseUrl}}/coffees/1
+Content-Type: application/json
+
+{ "price": 55 }
+
+### ลบผู้ใช้ ต้องได้ 204 No Content
+DELETE {{baseUrl}}/coffees/8
+
+### ส่งข้อมูลไม่ครบ ต้องได้ 400
+POST {{baseUrl}}/coffees
+Content-Type: application/json
+
+{ "name": "Espresso" }
+
+### ผู้ใช้ที่ไม่มีอยู่ ต้องได้ 404
+GET {{baseUrl}}/coffees/999

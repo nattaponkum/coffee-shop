@@ -23,3 +23,21 @@ describe('GET /api/coffees', () => {
   })
 })
 
+describe('POST then GET /api/coffees', () => {
+  it('POST เมนูใหม่ then GET', async () => {
+    const res = await sendJson(
+        'POST',
+        '/api/coffees',
+        { "name": "Espresso", "price": 50, "type": "hot", "available": true }
+    )
+    const created = (await res.json()) as Coffee
+    expect(res.status).toBe(201)
+    expect(Array.isArray(created)).toBe(false)
+    
+    
+    const resCreated = await app.request(`/api/coffees/${created.id}`)
+    expect(resCreated.status).toBe(200)
+    expect(Array.isArray(await resCreated.json())).toBe(false)
+
+  })
+})
