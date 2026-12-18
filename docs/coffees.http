@@ -1,0 +1,12 @@
+### ทดสอบ API ด้วย VS Code REST Client (คลิก "Send Request" เหนือแต่ละคำขอ)
+@baseUrl = http://localhost:8081/api
+
+GET {{baseUrl}}/hello
+
+### อ่านผู้ใช้ทั้งหมด
+GET {{baseUrl}}/coffees
+
+### อ่านผู้ใช้ id 1
+GET {{baseUrl}}/coffees/1
+
+
