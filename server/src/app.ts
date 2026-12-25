@@ -1,4 +1,5 @@
 import { Hono } from "hono";
+import { coffeeRoute } from "./routes/coffee.ts"
 
 export type CoffeeType = 'hot' | 'iced' | 'frappe'
 
@@ -22,46 +23,4 @@ let nextId = 6;
 
 // ทุก endpoint อยู่ใต้ /api
 export const app = new Hono()
-    .get("/api/coffees", (c) => c.json(initialMenu))
-    .get("/api/coffees/:id",
-        (c) => {
-            const id = Number(c.req.param("id"))
-            console.log(initialMenu[id])
-            // ต้องใช้ .find() เพื่อค้นหา item จากค่าของ attribute
-            const coffee = initialMenu.find((item)=>item.id === id) 
-            if (!coffee) return c.json({error: `ไม่พบกาแฟ id ${id}`}, 404)
-            return c.json(coffee, 200)
-        }
-    )
-    // ทำต่อ วันที่ 18 ธ.ค. 
-    .post("/api/coffees", async (c) => {
-      const body = await c.req.json<Partial<Coffee>>()
-      console.log(body)
-      if (!body.name || !body.type || !body.price) 
-        return c.json({ error: 'กรุณาส่ง name, type และ price' }, 400)
-      
-      const coffee:Coffee = {id: nextId++, name: body.name, price : body.price, type: 'hot', available: true }
-      initialMenu.push(coffee)
-      return c.json(coffee, 201)
-    })
-    .patch("/api/coffees/:id", async (c)=> {
-      const id = Number(c.req.param('id'))
-      const body = await c.req.json<Partial<Coffee>>()
-      // find item by id
-      const coffee = initialMenu.find((it) => it.id === id)
-      if (!coffee) {
-        return c.json({message: `ไม่พบเมนู id ${id}`}, 404)
-      }
-      // edit item
-      if (body.name) coffee.name = body.name
-      if (body.type) coffee.type = body.type
-      if (body.price) coffee.price = body.price
-      return c.json(coffee)
-    })
-    .delete("/api/coffees/:id", (c) => {
-      const id = Number(c.req.param('id'))
-      const index = initialMenu.findIndex((u) => u.id === id)
-      if (index === -1) return c.json({message: `ไม่มีเมนู id ${id}`},404)
-      initialMenu.splice(index, 1)
-      return c.body(null, 204)
-    })
+    .route('/api/coffees', coffeeRoute)

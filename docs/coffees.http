@@ -13,7 +13,7 @@ GET {{baseUrl}}/coffees/1
 POST {{baseUrl}}/coffees
 Content-Type: application/json
 
-{ "name": "Espresso", "price": 50, "type": "hot", "available": true }
+{ "name": "Espresso", "price": 50, "type": "hot", "available": true,  "description": "Italian Style" }
 
 ### แก้ไขบางฟิลด์
 PATCH {{baseUrl}}/coffees/1
@@ -22,7 +22,7 @@ Content-Type: application/json
 { "price": 55 }
 
 ### ลบผู้ใช้ ต้องได้ 204 No Content
-DELETE {{baseUrl}}/coffees/8
+DELETE {{baseUrl}}/coffees/3
 
 ### ส่งข้อมูลไม่ครบ ต้องได้ 400
 POST {{baseUrl}}/coffees

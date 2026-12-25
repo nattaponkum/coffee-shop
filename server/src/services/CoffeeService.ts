@@ -30,23 +30,23 @@ export class CoffeeService implements CoffeeRepository {
   }
 
   async findAll(): Promise<Coffee[]> {
-    return this.coffees;
+    return await this.coffees;
   }
   async findById(id: number): Promise<Coffee | undefined> {
-    return this.coffees.find((u) => u.id === id);
+    return await this.coffees.find((u) => u.id === id);
   }
 
   async create(data: NewCoffee): Promise<Coffee> {
-    const user: Coffee = { id: this.nextId++, ...data };
-    this.coffees.push(user);
-    return user;
+    const coffee: Coffee = { id: this.nextId++, ...data };
+    await this.coffees.push(coffee);
+    return coffee;
   }
 
   async update(
     id: number,
     data: Partial<NewCoffee>,
   ): Promise<Coffee | undefined> {
-    const coffee = this.coffees.find((u) => u.id === id);
+    const coffee = await this.coffees.find((u) => u.id === id);
     if (!coffee) return undefined;
     if (data.name) coffee.name = data.name;
     if (data.type) coffee.type = data.type;
@@ -56,9 +56,9 @@ export class CoffeeService implements CoffeeRepository {
     return coffee
   }
   async remove(id: number): Promise<boolean>{
-    const index = this.coffees.findIndex((u) => u.id === id);
+    const index = await this.coffees.findIndex((u) => u.id === id);
     if (index === -1) return false
-    this.coffees.splice(index, 1)
+    await this.coffees.splice(index, 1)
     return true
   }
 }
